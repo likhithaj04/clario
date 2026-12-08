@@ -1,7 +1,18 @@
 import 'dotenv/config';
 import express from 'express'
+import cors from 'cors'
+import uploadRouter from './routes/datasetRoute.js'
+
+
+
 const app=express()
 
+const origin=process.env.ORIGIN
+
+app.use(cors({origin:origin,credentials:true}))
+app.use(express.json())
+
+app.use("/app",uploadRouter)
 
 const port=process.env.port || 3000
 app.listen(port,()=>{

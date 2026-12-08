@@ -1,5 +1,41 @@
+
+# Dependencies
 node_modules/
 
+# Environment variables
 .env
 .env.*
 !.env.example
+
+# Temporary uploads and datasets
+temporary/
+uploads/
+data/
+*.csv
+*.xlsx
+
+# Logs
+logs/
+*.log
+
+# OS/editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Generated Prisma Client (custom output only)
+generated/
+
+# Build outputs
+dist/
+build/
+coverage/
+
+
+# AI coding assistant configurations
+.agents/
+.claude/
+.cursor/
+.devin/
+.windsurf/
