@@ -24,6 +24,8 @@ const validateCSV=async(filepath)=>{
             throw new Error("CSV file is empty.");
 
     }
+      console.log("validated");
+
       return {
     valid: true,
     format: "csv",
@@ -45,6 +47,7 @@ const validateJSON=async(filepath)=>{
  if (!hasTokens) {
     throw new Error("JSON file is empty.");
   }
+  console.log("validated");
 
   return {
     valid: true,
@@ -75,6 +78,8 @@ const validateXLSX=async(filepath)=>{
   if (sheetCount === 0) {
     throw new Error("Excel workbook contains no worksheets.");
   }
+  console.log("validated");
+  
 
   return {
     valid: true,

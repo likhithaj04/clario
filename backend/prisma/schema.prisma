@@ -4,11 +4,32 @@
 // Get a free hosted Postgres database in seconds: `npx create-db`
 
 generator client {
-  provider = "prisma-client-js"
+  provider = "prisma-client"
   output   = "../generated/prisma"
 }
 
 datasource db {
   provider = "postgresql"
-  url      = env("DATABASE_URL")
+}
+
+model User {
+  id         String    @id @default(uuid()) @db.Uuid
+  username   String
+  email      String    @unique
+  password   String
+  created_at DateTime  @default(now())
+  dataSet    DataSet[]
+}
+
+model DataSet {
+  id           String   @id @default(uuid()) @db.Uuid()
+  originalName String
+  fileName     String
+  path         String
+  fileType     String
+  fileSize     String
+  status       String   @default("uploaded")
+  uploadedAt   DateTime @default(now())
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId       String   @db.Uuid
 }
