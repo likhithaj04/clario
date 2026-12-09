@@ -13,7 +13,7 @@ function App() {
     <Routes>
       <Route path='/upload' element={<UploadData/>}/>
       <Route path='/signup' element={<Signup/>}/>
-       <Route path='/signup' element={<Login/>}/>
+       <Route path='/login' element={<Login/>}/>
 
 
     </Routes>
