@@ -44,7 +44,7 @@ const validateJSON=async(filepath)=>{
     for await(const token of jsonParser){
         hasToken=true
     }
- if (!hasTokens) {
+ if (!hasToken) {
     throw new Error("JSON file is empty.");
   }
   console.log("validated");
@@ -92,8 +92,8 @@ const validateXLSX=async(filepath)=>{
 const checkBinarySignature=async(filepath,extension)=>{
     const detected=await fileTypeFromFile(filepath)
 
-    if(extension==='.xlxs'){
-        if (!detected || detected.ext !== "zip") {
+if (extension === '.xlsx'){
+          if (!detected || detected.ext !== "zip") {
       throw new Error("Invalid XLSX file signature.");
     }
 }

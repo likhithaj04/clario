@@ -27,7 +27,7 @@ model DataSet {
   fileName     String
   path         String
   fileType     String
-  fileSize     String
+  fileSize     BigInt
   status       String   @default("uploaded")
   uploadedAt   DateTime @default(now())
   user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)

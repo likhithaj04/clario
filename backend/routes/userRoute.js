@@ -2,6 +2,7 @@ import jwt from 'jsonwebtoken'
 import bcrypt from 'bcryptjs'
 import prisma from '../config/dbConfig.js'
 import { Router } from "express";
+import verifyToken from '../Middleware/verifytoken.js';
 
 const router = Router()
 

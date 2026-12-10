@@ -1,34 +1,59 @@
 import { Router } from 'express'
 import upload from '../Middleware/uploadMiddleware.js'
-import uploadDataset from '../services/uploadDatasetService.js'
+// import uploadDataset from '../services/uploadDatasetService.js'
 import validateUploadedFile from '../services/fileValidationSercice.js'
 import path from 'path'
+import prisma from '../config/dbConfig.js'
+import verifyToken from '../Middleware/verifytoken.js'
 
 const router = Router()
 
 
 
-router.post("/dataset", upload.single("dataset"), async (req, res) => {
+router.post("/dataset", verifyToken, upload.single("dataset"), async (req, res) => {
     try {
         //    console.log("hit");
         // console.log("Body:", req.body);
         // console.log("File:", req.file);   
+        const file=req.file
+        const userId=req.user.id
+
+        // console.log(file,id);
+        
 
         const result = await validateUploadedFile(
             req.file.path,
             path.extname(req.file.originalname).toLowerCase()
         )
 
-
+         
         if (!result.valid) {
             return res.status(400).json({
                 message: result.message
             })
         }
 
-        const uploadResult = await uploadDataset(req)
+             const metaData=await prisma.dataSet.create({
+              data: {
+            originalName: file.originalname,
+            fileName: file.filename,
+            path: file.path,
+            fileType: path.extname(file.originalname).toLowerCase(),
+            fileSize: BigInt(file.size),
+            userId: userId
+        }
+        })
+        console.log(metaData);
+        
 
-        return res.status(200).json(uploadResult)
+        // const uploadResult = await uploadDataset(req)
+   
+
+return res.status(201).json({
+    success: true,
+    message: "File uploaded successfully",
+    // data: metaData
+});
 
     } catch (err) {
         console.error(err)
