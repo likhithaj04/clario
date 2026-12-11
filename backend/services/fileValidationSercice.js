@@ -1,37 +1,9 @@
 import fs from 'fs'
-import {parse} from 'csv-parse'
 import {parser} from 'stream-json'
 import ExcelJS from 'exceljs'
 import { fileTypeFromFile } from "file-type";
+import csvProcessor from './csvProcessor.js';
 
-
-//CSV VALIDATORS
-const validateCSV=async(filepath)=>{
-    const parser=fs.createReadStream(filepath).pipe(
-          parse({
-      bom: true,
-      skip_empty_lines: true,
-      relax_column_count: false
-    })
-    )
-
-    let rowCount=0
-     for await(let record of parser){
-   rowCount++
-    }
-
-    if(rowCount==0){
-            throw new Error("CSV file is empty.");
-
-    }
-      console.log("validated");
-
-      return {
-    valid: true,
-    format: "csv",
-    rowCount
-  };
-}
 
 //JSON VALIDATORS
 
@@ -104,7 +76,7 @@ return detected;
 export const validateUploadedFile = async (filePath, extension) => {
   switch (extension) {
     case ".csv":
-      return await validateCSV(filePath);
+      return await csvProcessor(filePath);
 
     case ".json":
       return await validateJSON(filePath);
