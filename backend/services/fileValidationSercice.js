@@ -1,9 +1,7 @@
-
-import ExcelJS from 'exceljs'
 import { fileTypeFromFile } from "file-type";
 import csvProcessor from './csvProcessor.js';
 import jsonProcessor from './jsonProcessor.js';
-
+import xlxsProcessor from "./xlxsProcessor.js";
 
 
 
@@ -30,7 +28,7 @@ export const validateUploadedFile = async (filePath, extension) => {
 
     case ".xlsx":
       await checkBinarySignature(filePath, extension);
-      return await validateXLSX(filePath);
+      return await xlxsProcessor(filePath);
 
     default:
       throw new Error("Unsupported file format.");
