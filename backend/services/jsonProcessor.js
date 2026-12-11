@@ -1,16 +1,18 @@
-import fs from 'fs'
-import { parser } from 'stream-json'
 
+import fs from "fs";
+import { parser } from "stream-json";
+import { streamArray } from "stream-json/streamers/stream-array.js";
 const jsonProcessor = async (filepath) => {
-    const input = fs.createReadStream(filepath)
+    const input = fs.createReadStream(filepath);
 
     const jsonStream = input
         .pipe(parser())
         .pipe(streamArray());
 
-    const rows = []
+    const rows = [];
     const columnSet = new Set();
 
+    let rowCount = 0;
 
     for await (const { value } of jsonStream) {
         if (
@@ -22,6 +24,7 @@ const jsonProcessor = async (filepath) => {
                 `Invalid dataset structure at record ${rowCount + 1}. Expected an object.`
             );
         }
+
         rows.push(value);
         rowCount++;
 
@@ -34,10 +37,10 @@ const jsonProcessor = async (filepath) => {
         throw new Error("JSON dataset is empty.");
     }
 
-    console.log("validated");
     const columns = [...columnSet];
 
     return {
+        valid: true,
         columns,
         rows,
         metadata: {
@@ -46,7 +49,6 @@ const jsonProcessor = async (filepath) => {
             format: "json"
         }
     };
-
-}
+};
 
 export default jsonProcessor;

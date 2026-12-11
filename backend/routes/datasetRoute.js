@@ -26,6 +26,8 @@ router.post("/dataset", verifyToken, upload.single("dataset"), async (req, res) 
             path.extname(req.file.originalname).toLowerCase()
         )
 
+        console.log(result);
+        
          
         if (!result.valid) {
             return res.status(400).json({

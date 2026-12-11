@@ -1,4 +1,5 @@
 import {parse} from 'csv-parse'
+import fs from 'fs'
 
 
 const csvProcessor=async(filepath)=>{
@@ -38,6 +39,8 @@ const columns = hasHeader ? firstRow.map(value => value): Array.from(
     const dataRows = hasHeader ? rows.slice(1) : rows;
 
     return {
+          valid: true,
+
     columns,
     rows: dataRows,
 

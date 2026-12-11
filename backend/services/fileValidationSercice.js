@@ -6,17 +6,17 @@ import xlxsProcessor from "./xlxsProcessor.js";
 
 
 //check xlxs against its zip signature
-const checkBinarySignature=async(filepath,extension)=>{
-    const detected=await fileTypeFromFile(filepath)
+const checkBinarySignature = async (filepath, extension) => {
+  const detected = await fileTypeFromFile(filepath);
 
-if (extension === '.xlsx'){
-          if (!detected || detected.ext !== "zip") {
+  if (extension === ".xlsx") {
+    if (!detected || detected.ext !== "xlsx") {
       throw new Error("Invalid XLSX file signature.");
     }
-}
-return detected;
-}
+  }
 
+  return detected;
+};
 
 export const validateUploadedFile = async (filePath, extension) => {
   switch (extension) {
@@ -25,7 +25,7 @@ export const validateUploadedFile = async (filePath, extension) => {
 
     case ".json":
       return await jsonProcessor(filePath);
-
+    
     case ".xlsx":
       await checkBinarySignature(filePath, extension);
       return await xlxsProcessor(filePath);

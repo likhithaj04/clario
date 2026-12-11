@@ -59,6 +59,8 @@ const values = row.values.slice(1);
           : `Column_${index + 1}`;
       }
     )
+        const dataRows = rows.slice(1);
+
        sheets.push({
       sheetName: worksheet.name,
       columns,
@@ -71,13 +73,15 @@ const values = row.values.slice(1);
     });
   }
 
-  if (sheetCount === 0) {
+  if (sheets.length === 0) {
     throw new Error("Excel workbook contains no worksheets.");
   }
   console.log("validated");
   
 
  return {
+        valid: true,
+
     sheets,
     metadata: {
       format: "xlsx",
