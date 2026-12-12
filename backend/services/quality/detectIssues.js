@@ -2,6 +2,8 @@ import detectMissingValue from "./detectMissingValue.js";
 import detectTypeMismatch from "./detectTypeMismatch.js";
 import detectDuplicate from "./detectDuplicate.js";
 import detectFormattingIssues from "./detectFromattingIssues.js";
+import detectCasingIssues from "./casingInconsistancy.js";
+import detectDateFormats from "./detectDateFormatting.js";
 
 const detectIssues=(rows,profile)=>{
   const missingIssues = detectMissingValue(rows);
@@ -12,12 +14,17 @@ const detectIssues=(rows,profile)=>{
 
     const formattingIssues=detectFormattingIssues(rows)
 
+    const dateIssues = detectDateFormats(rows);
+
+const casingIssues = detectCasingIssues(rows);
 
     const issues = [
         ...missingIssues,
         ...typeIssues,
         ...duplicateIssues,
-        ...formattingIssues
+        ...formattingIssues,
+        ...casingIssues,
+        ...dateIssues
     ];
 
     return {
