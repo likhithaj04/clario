@@ -1,5 +1,9 @@
 import React, { useState } from 'react'
 import api from '../utils/api'
+import { BsCloudUpload } from "react-icons/bs";
+import { MdOutlineFileUpload } from "react-icons/md";
+import { FaFileCsv } from "react-icons/fa6";
+
 
 export default function UploadData() {
   const [file, setFile] = useState(null)
@@ -42,22 +46,41 @@ export default function UploadData() {
 
 
   return (
-    <div className="relative h-screen  flex  items-center justify-center px-4 py-6 overflow-hidden bg-blue-400">
-
-      <form onSubmit={handleSend}>
-        <h1>Upload the csv, xlsx json files</h1>
+    <div className="relative h-screen flex  gap-18 items-center justify-center px-4 py-6 overflow-hidden bg-linear-to-br from-[#436df5] via-[#4a519b] to-[#291d86]">
+      <div className='text-white flex flex-col gap-8'>
+        <h1 className='font-medium text-2xl'>Upload File</h1>
+        <h2 className='font-bold text-5xl'>Turn Your Data into Insights</h2>
+        <p className='font-light text-2xl'>Upload a csv, Json or XLSX file to get started with your analysis</p>
         <div>
-        <input type='file'
-          name='dataset'
-          accept=".csv,.xlsx,.json"
-          onChange={handleFile}
-        ></input>
-        </div>
-        <div className="w-full bg-transparent text-white placeholder-white/60 outline-none">
-          <button type='submit'
-          >Upload</button>
-        </div>
 
+        </div>
+      </div>
+
+      <form onSubmit={handleSend} >
+<div className="w-120 h-70 flex flex-col items-center justify-center gap-3 rounded-2xl border border-dashed border-white bg-white/10 backdrop-blur-md shadow-lg text-white">
+
+  <BsCloudUpload className="text-7xl" />
+
+  <p>Drag and drop your files here</p>
+  <p>Or</p>
+
+  <input
+  type="file"
+  name="dataset"
+  accept=".csv,.xlsx,.json"
+  onChange={handleFile}
+  className="w-64 text-center text-sm file:mr-3 file:rounded-full file:border-0 file:bg-white/20 file:px-4 file:py-1 file:text-white"
+/>
+
+  <button
+    type="submit"
+    className="flex items-center gap-2 rounded-2xl bg-white px-8 py-2 text-black hover:cursor-pointer hover:bg-white/60"
+  >
+    <MdOutlineFileUpload className="text-2xl" />
+    Upload
+  </button>
+
+</div>
       </form>
 
     </div>

@@ -1,7 +1,8 @@
 import React, { useState } from 'react'
 import api from '../../utils/api'
+import signin from '../assets/signinbg.png'
 
-export default function Signup({onToggle}) {
+export default function Signup({ onToggle }) {
   const [userdata, setUserdata] = useState({
     username: "",
     email: '',
@@ -39,7 +40,7 @@ export default function Signup({onToggle}) {
   };
 
   return (
-    <div   className="
+    <div className="
     w-full max-w-sm sm:max-w-md md:max-w-6xl mx-auto
     my-10 sm:my-10
     p-4 sm:p-6
@@ -48,24 +49,27 @@ export default function Signup({onToggle}) {
     ring-periwinkle shadow-xl shadow-blue-950
   
   "
->
-    <form onSubmit={handleSubmit}
-         className='w-full md:p-10 flex flex-col md:flex-1 md:gap-7'>
+    >
+      <div className='w-75'>
+        <img src={signin}></img>
+      </div>
+      <form onSubmit={handleSubmit}
+        className='w-full md:p-10 flex flex-col md:flex-1 md:gap-7'>
 
-<div>  <p className='font-bold text-2xl text-white'>Create Account!</p>
-     <p className='font-light text-white'>Get Started with Clario</p>
-</div>
-    
+        <div>  <p className='font-bold text-2xl text-white'>Create Account!</p>
+          <p className='font-light text-white'>Get Started with Clario</p>
+        </div>
+
         <div className="flex items-center gap-3 rounded-2xl border border-white/20 bg-white/10 px-4 py-3.5 backdrop-blur-md shadow-lg focus-within:border-white/40 focus-within:bg-white/15 transition">
           <input type='text'
             name='username'
             placeholder='add your name...'
             onChange={handleChange}
             value={userdata.username}
-              className="w-full bg-transparent text-white placeholder-white/60 outline-none"
+            className="w-full bg-transparent text-white placeholder-white/60 outline-none"
 
           ></input>
-</div>
+        </div>
 
         <div className="flex items-center gap-3 rounded-2xl border border-white/20 bg-white/10 px-4 py-3.5 backdrop-blur-md shadow-lg focus-within:border-white/40 focus-within:bg-white/15 transition">
           <input type='text'
@@ -73,7 +77,7 @@ export default function Signup({onToggle}) {
             placeholder='add your email...'
             onChange={handleChange}
             value={userdata.email}
-                        className="w-full bg-transparent text-white placeholder-white/60 outline-none"
+            className="w-full bg-transparent text-white placeholder-white/60 outline-none"
 
           ></input>
         </div>
@@ -85,26 +89,26 @@ export default function Signup({onToggle}) {
             placeholder='add your password...'
             onChange={handleChange}
             value={userdata.password}
-                        className="w-full bg-transparent text-white placeholder-white/60 outline-none"
+            className="w-full bg-transparent text-white placeholder-white/60 outline-none"
 
           ></input>
         </div>
         <button type='submit'
-                className='border rounded-2xl bg-amber-50 p-2 '
+          className='border rounded-2xl bg-amber-50 p-2 '
         >Signup</button>
 
-<p className="text-blackcream  text-white text-sm sm:text-base">
-          Don't have an account?
+        <p className="text-blackcream  text-white text-sm sm:text-base">
+          ALready have an account?
           <button
             type="button"
             onClick={onToggle}
             className="cursor-pointer font-bold text-white underline ml-1 md:hover:scale-110 inline-block transition"
           >
-            SignIn
+            Login
           </button>
         </p>
 
-    </form>
+      </form>
     </div>
   )
 }

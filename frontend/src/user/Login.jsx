@@ -1,5 +1,6 @@
 import React, { useState } from 'react'
 import api from '../../utils/api'
+import loginbg from '../assets/loginbg.png'
 
 
 export default function Login({onToggle}) {
@@ -51,6 +52,10 @@ export default function Login({onToggle}) {
     ring-periwinkle shadow-xl shadow-blue-950
   "
 >
+  <div className='w-70'>
+
+    <img src={loginbg}></img>
+  </div>
      <form onSubmit={handleSubmit} 
      className='w-full md:p-10 flex flex-col md:flex-1 md:gap-7'>
      <div>  <p className='font-bold text-2xl text-white'>Welcome Back !</p>
@@ -83,13 +88,13 @@ export default function Login({onToggle}) {
         >Login</button>
 
 <p className="text-blackcream  text-white text-sm sm:text-base">
-          Already have an account?
+          Don't have an account?
           <button
             type="button"
             onClick={onToggle}
             className="cursor-pointer font-bold text-white underline ml-1 md:hover:scale-110 inline-block transition"
           >
-            LogIn
+            SignUp
           </button>
         </p>
     </form>
