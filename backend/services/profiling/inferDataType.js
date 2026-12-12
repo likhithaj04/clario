@@ -1,7 +1,7 @@
 const detectType = (value) => {
-    if (value === null || value === undefined || value === '') {
-        return "missing"
-    }
+   if (value === null || value === undefined ||(typeof value === "string" &&(value.trim() === "" || value.trim().toLowerCase() === "n/a"))) {
+    return "missing";
+}
     if (typeof value === "number") {
         return Number.isFinite(value) ? "number" : "invalid";
     }
