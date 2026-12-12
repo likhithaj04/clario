@@ -5,6 +5,7 @@ import validateUploadedFile from '../services/fileValidationSercice.js'
 import path from 'path'
 import prisma from '../config/dbConfig.js'
 import verifyToken from '../Middleware/verifytoken.js'
+import processDataSet from '../services/profiling/processDataType.js'
 
 const router = Router()
 
@@ -34,6 +35,9 @@ router.post("/dataset", verifyToken, upload.single("dataset"), async (req, res) 
                 message: result.message
             })
         }
+
+
+        const processingResult=await processDataSet(result)
 
              const metaData=await prisma.dataSet.create({
               data: {

@@ -42,3 +42,5 @@ const profileDataset=(rows)=>{
 
     return profile;
 };
+
+export default profileDataset
