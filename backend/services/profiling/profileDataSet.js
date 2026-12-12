@@ -1,8 +1,12 @@
-import { inferDataType } from "./inferDataType";
+import inferDataType  from "./inferDataType.js"
+import isMissingValue from "../quality/isMissingValue.js";
 
-const profileDataset=(rows)=>{
+const profileDataset = (rows) => {
+    if (!rows || rows.length === 0) {
+        return {};
+    }
 
- const columns = Object.keys(rows[0]);
+    const columns = Object.keys(rows[0]);
 
     const profile = {};
 
@@ -14,21 +18,12 @@ const profileDataset=(rows)=>{
         //  Infer datatype
         const datatype = inferDataType(values);
 
-        // missing values
-        const missingCount = values.filter(
-            value =>
-                value === null ||
-                value === undefined ||
-                String(value).trim() === "" ||
-                String(value).trim().toLowerCase() === "n/a"
-        ).length;
+
+         const missingCount = values.filter(isMissingValue).length;
+
 
         //  unique values
-        const uniqueCount = new Set(
-            values.filter(
-                value => value !== null && value !== undefined
-            )
-        ).size;
+       const uniqueCount = new Set(values.filter(value => !isMissingValue(value))).size;
 
         // 5. Store column profile
         profile[column] = {

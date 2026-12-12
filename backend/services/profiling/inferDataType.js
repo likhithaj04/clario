@@ -70,4 +70,6 @@ const inferDataType = (values) => {
     };
 }
 
-export { detectType, inferDataType};
+// export { detectType, inferDataType};
+
+export default inferDataType;

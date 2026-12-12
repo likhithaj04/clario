@@ -38,6 +38,8 @@ router.post("/dataset", verifyToken, upload.single("dataset"), async (req, res) 
 
 
         const processingResult=await processDataSet(result)
+// console.log("processing result",JSON.stringify(processingResult, null, 2));
+
 
              const metaData=await prisma.dataSet.create({
               data: {
