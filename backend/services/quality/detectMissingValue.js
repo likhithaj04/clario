@@ -1,4 +1,4 @@
-import isMissingValue from "./isMissingValue"
+import isMissingValue from "./isMissingValue.js"
 
 const detectMissingValue=(rows)=>{
    const issues=[]
@@ -20,4 +20,8 @@ const detectMissingValue=(rows)=>{
         });
 
     });
+
+    return issues
 }
+
+export default detectMissingValue;
