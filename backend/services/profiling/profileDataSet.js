@@ -1,5 +1,6 @@
 import inferDataType  from "./inferDataType.js"
 import isMissingValue from "../quality/isMissingValue.js";
+import calculateStats from "./numericStatistics.js";
 
 const profileDataset = (rows) => {
     if (!rows || rows.length === 0) {
@@ -25,13 +26,16 @@ const profileDataset = (rows) => {
         //  unique values
        const uniqueCount = new Set(values.filter(value => !isMissingValue(value))).size;
 
+       const numericStats =datatype.inferredType === "number" ? calculateStats(values): null;
+
         // 5. Store column profile
         profile[column] = {
             datatype,
             totalCount: values.length,
             missingCount,
             uniqueCount,
-            validCount: values.length - missingCount
+            validCount: values.length - missingCount,
+            numericStats
         };
     }
 
