@@ -44,7 +44,7 @@ export default function SpreadsheetTable({
             </div>
 
             {/* Table */}
-            <div className="overflow-x-auto max-h-[650px] overflow-y-auto">
+            <div className="overflow-x-auto max-h-162.5 overflow-y-auto">
 
                 <table className="min-w-full text-sm text-left border-collapse">
 
