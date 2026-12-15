@@ -27,18 +27,13 @@ const detectDateFormats = (rows) => {
     const issues = [];
     const columnFormats = new Map();
 
-    // Identify date formats in each column
     rows.forEach((row, rowIndex) => {
         Object.entries(row).forEach(([column, value]) => {
-            if (isMissingValue(value)) {
-                return;
-            }
+            if (isMissingValue(value)) return;
 
             const format = detectDateFormat(value);
 
-            if (!format) {
-                return;
-            }
+            if (!format) return;
 
             if (!columnFormats.has(column)) {
                 columnFormats.set(column, []);
@@ -52,22 +47,47 @@ const detectDateFormats = (rows) => {
         });
     });
 
-    // Find columns containing multiple date formats
     columnFormats.forEach((dates, column) => {
-        const formats = new Set(dates.map(date => date.format));
+        const formatCounts = new Map();
 
-        if (formats.size > 1) {
-            dates.forEach(date => {
-                issues.push({
-                    row: date.row,
-                    column,
-                    value: date.value,
-                    detectedFormat: date.format,
-                    issueType: "date_format_inconsistency",
-                    message: `Multiple date formats found in ${column}`
-                });
+        dates.forEach(date => {
+            formatCounts.set(
+                date.format,
+                (formatCounts.get(date.format) || 0) + 1
+            );
+        });
+
+        const maxCount = Math.max(...formatCounts.values());
+
+        const dominantFormats = [...formatCounts.entries()]
+            .filter(([, count]) => count === maxCount)
+            .map(([format]) => format);
+
+        const hasClearDominantFormat = dominantFormats.length === 1;
+
+        const dominantFormat = hasClearDominantFormat
+            ? dominantFormats[0]
+            : null;
+
+        dates.forEach(date => {
+            const shouldFlag = hasClearDominantFormat
+                ? date.format !== dominantFormat
+                : true;
+
+            if (!shouldFlag) return;
+
+            issues.push({
+                row: date.row,
+                column,
+                value: date.value,
+                detectedFormat: date.format,
+                dominantFormat,
+                issueType: "date_format_inconsistency",
+                message: hasClearDominantFormat
+                    ? `Expected ${dominantFormat}, but found ${date.format}`
+                    : `Multiple date formats found in ${column}; no dominant format`
             });
-        }
+        });
     });
 
     return issues;

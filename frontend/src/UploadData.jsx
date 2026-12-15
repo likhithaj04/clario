@@ -45,8 +45,11 @@ export default function UploadData() {
 
     try {
       const res = await api.post("/app/dataset", formData)
-      // console.log("file sent", res);
-        const result = res.data.data;
+
+console.log("Full response:", res);
+console.log("Response data:", res.data);
+
+const result = res.data.data;
 
         setDataset(result.dataset);
         setParsedData(result.parsedData);

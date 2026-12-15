@@ -4,6 +4,8 @@ const groq=new Groq({apiKey:process.env.GROQ_API_KEY})
 
 async function report(processingResult){
     try{
+        console.log("report is being generated");
+        
 const completions = await groq.chat.completions.create({
       model: "openai/gpt-oss-20b",
     messages: [
