@@ -4,9 +4,19 @@ import { BsCloudUpload } from "react-icons/bs";
 import { MdOutlineFileUpload } from "react-icons/md";
 import { FaFileCsv } from "react-icons/fa6";
 import { useNavigate } from 'react-router-dom';
+import { useDataSet } from './context/DatasetContext';
 
 
 export default function UploadData() {
+
+ const {
+    setDataset,
+    setParsedData,
+    setAnalysis,
+    // setReport,
+    setEditedData
+} = useDataSet();
+
    const navigate=useNavigate();
 
   const [file, setFile] = useState(null)
@@ -36,13 +46,16 @@ export default function UploadData() {
     try {
       const res = await api.post("/app/dataset", formData)
       // console.log("file sent", res);
-      navigate("/app/dataset/workspace",{
-          state: {
-                analysis: res.data.analysis,
-                report: res.data.report,
-                dataset: res.data.dataset
-            }
-      })
+        const result = res.data.data;
+
+        setDataset(result.dataset);
+        setParsedData(result.parsedData);
+        setAnalysis(result.analysis);
+        // setReport(result.report);
+
+        setEditedData(result.parsedData);
+
+        navigate("/app/dataset/workspace");
 
     }
     catch (err) {

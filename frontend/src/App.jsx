@@ -6,12 +6,14 @@ import Login from './user/Login'
 import Home from './user/Home'
 import Layout from './workSpace/Layout'
 import Spreadsheet from './workSpace/Spreadsheet'
+import { DatasetProvider } from './context/DatasetContext'
 // import DatasetOverview from './workSpace/DatasetOverview'
 
 function App() {
 
   return (
     <>
+    <DatasetProvider>
     <Routes>
       <Route path='/upload' element={<UploadData/>}/>
       <Route path='/home' element={<Home/>}/>
@@ -23,6 +25,7 @@ function App() {
 </Route>
 
     </Routes>
+    </DatasetProvider>
     </>
   )
 }

@@ -22,7 +22,7 @@ export const DatasetProvider=({children}) =>{
 
 
   return (
-    <DatasetProvider
+    <DatasetContext.Provider
     value={{
         dataset,
                 setDataset,
@@ -37,7 +37,7 @@ export const DatasetProvider=({children}) =>{
                 changeHistory,
                 setChangeHistory,
                 clearDataset
-    }}> {children} </DatasetProvider>
+    }}> {children} </DatasetContext.Provider>
   )
 };
 
