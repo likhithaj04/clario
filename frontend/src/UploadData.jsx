@@ -3,9 +3,12 @@ import api from '../utils/api'
 import { BsCloudUpload } from "react-icons/bs";
 import { MdOutlineFileUpload } from "react-icons/md";
 import { FaFileCsv } from "react-icons/fa6";
+import { useNavigate } from 'react-router-dom';
 
 
 export default function UploadData() {
+   const navigate=useNavigate();
+
   const [file, setFile] = useState(null)
 
   const handleFile = (e) => {
@@ -22,17 +25,24 @@ export default function UploadData() {
     e.preventDefault()
     console.log("File in state:", file)
 
-    //     if (!file) {
-    //   alert("no upload file")
-    //   return
-    // }
+        if (!file) {
+      alert("no upload file")
+      return
+    }
     const formData = new FormData()
     formData.append('dataset', file)
     console.log([...formData.entries()])
 
     try {
       const res = await api.post("/app/dataset", formData)
-      console.log("file sent", res);
+      // console.log("file sent", res);
+      navigate("/app/dataset/workspace",{
+          state: {
+                analysis: res.data.analysis,
+                report: res.data.report,
+                dataset: res.data.dataset
+            }
+      })
 
     }
     catch (err) {

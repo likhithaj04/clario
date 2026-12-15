@@ -1,6 +1,7 @@
 import {Outlet} from 'react-router-dom'
 
 import React from 'react'
+import Sidebar from './Sidebar';
 
 export default function Layout() {
    return (
@@ -9,8 +10,8 @@ export default function Layout() {
                 <h2 className="text-xl font-semibold mb-6">
                     Dataset Workspace
                 </h2>
+                <Sidebar/>
 
-                {/* Workspace navigation */}
             </aside>
 
             <main className="flex-1 bg-gray-100 p-6 overflow-y-auto">

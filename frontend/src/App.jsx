@@ -4,6 +4,9 @@ import UploadData from './UploadData'
 import Signup from './user/Signup'
 import Login from './user/Login'
 import Home from './user/Home'
+import Layout from './workSpace/Layout'
+import Spreadsheet from './workSpace/Spreadsheet'
+// import DatasetOverview from './workSpace/DatasetOverview'
 
 function App() {
 
@@ -15,7 +18,9 @@ function App() {
       {/* <Route path='/signup' element={<Signup/>}/>
        <Route path='/login' element={<Login/>}/> */}
 
-
+<Route path='/app/dataset/workspace' element={<Layout/>}>
+<Route index element={<Spreadsheet/>}/>
+</Route>
 
     </Routes>
     </>
