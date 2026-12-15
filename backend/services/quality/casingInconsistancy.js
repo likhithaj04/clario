@@ -3,48 +3,72 @@ import isMissingValue from "./isMissingValue.js";
 
 const detectCasingIssues = (rows) => {
     const issues = [];
-
     const columnValues = new Map();
 
-    // Collect unique values from each column
-    rows.forEach((row) => {
+    rows.forEach((row, rowIndex) => {
         Object.entries(row).forEach(([column, value]) => {
             if (isMissingValue(value) || typeof value !== "string") {
                 return;
             }
 
+            const trimmedValue = value.trim();
+
             if (!columnValues.has(column)) {
-                columnValues.set(column, new Set());
+                columnValues.set(column, []);
             }
 
-            columnValues.get(column).add(value.trim());
+            columnValues.get(column).push({
+                row: rowIndex + 1,
+                value: trimmedValue
+            });
         });
     });
 
-    // Find values that differ only by casing
-    columnValues.forEach((values, column) => {
+    columnValues.forEach((entries, column) => {
         const groups = new Map();
 
-        values.forEach((value) => {
-            const normalized = value.toLowerCase();
+        entries.forEach(entry => {
+            const normalized = entry.value.toLowerCase();
 
             if (!groups.has(normalized)) {
                 groups.set(normalized, []);
             }
 
-            groups.get(normalized).push(value);
+            groups.get(normalized).push(entry);
         });
 
-        groups.forEach((variants) => {
-            if (variants.length > 1) {
+        groups.forEach(group => {
+            const variants = [
+                ...new Set(group.map(entry => entry.value))
+            ];
+
+            if (variants.length <= 1) return;
+
+            const counts = new Map();
+
+            group.forEach(entry => {
+                counts.set(
+                    entry.value,
+                    (counts.get(entry.value) || 0) + 1
+                );
+            });
+
+            const suggestedValue = [...counts.entries()]
+                .sort((a, b) => b[1] - a[1])[0][0];
+
+            // Step 4: Flag only cells that differ from suggested casing
+            group.forEach(entry => {
+                if (entry.value === suggestedValue) return;
+
                 issues.push({
+                    row: entry.row,
                     column,
-                    values: variants,
+                    value: entry.value,
                     issueType: "casing_inconsistency",
                     message: `Inconsistent casing found in ${column}`,
-                    suggestedValue: variants[0]
+                    suggestedValue
                 });
-            }
+            });
         });
     });
 
