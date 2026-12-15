@@ -6,6 +6,7 @@ import path from 'path'
 import prisma from '../config/dbConfig.js'
 import verifyToken from '../Middleware/verifytoken.js'
 import processDataSet from '../services/profiling/processDataType.js'
+import report from '../services/ReportService.js'
 
 const router = Router()
 
@@ -39,7 +40,9 @@ router.post("/dataset", verifyToken, upload.single("dataset"), async (req, res) 
 
         const processingResult=await processDataSet(result)
 console.log("processing result",JSON.stringify(processingResult, null, 2));
-
+  
+const Analysisreport=await report(processingResult)
+console.log(Analysisreport);
 
              const metaData=await prisma.dataSet.create({
               data: {

@@ -1,5 +1,5 @@
 import * as ss from "simple-statistics";
-import isMissingValue from "../quality/isMissingValue";
+import isMissingValue from "../quality/isMissingValue.js";
 
 const calculateStats=(values)=>{
    
