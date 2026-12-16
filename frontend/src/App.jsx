@@ -9,6 +9,7 @@ import Spreadsheet from './workSpace/Spreadsheet'
 import { DatasetProvider } from './context/DatasetContext'
 import Statistics from './workSpace/Statistics'
 import CategoricalAnalysis from './workSpace/CategoricalAnalysis'
+import CorrelationAnalysis from './workSpace/CorrelationAnalysis'
 // import DatasetOverview from './workSpace/DatasetOverview'
 
 function App() {
@@ -26,6 +27,9 @@ function App() {
 <Route index element={<Spreadsheet/>}/>
 <Route path='stats' element={<Statistics/>}/>
 <Route path='categoricalstats' element={<CategoricalAnalysis/>}/>
+<Route path='correlationAnalyis' element={<CorrelationAnalysis/>}/>
+
+
 
 </Route>
 

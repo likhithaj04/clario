@@ -6,9 +6,8 @@ export default function Sidebar() {
     const menu=[
         {path:"/app/dataset/workspace", label:"spreadsheet"},
         {path:"/app/dataset/workspace/stats", label:"Statistics"},
-        {path:"/app/dataset/workspace/categoricalstats", label:"CategoricalAnalysis"}
-
-
+        {path:"/app/dataset/workspace/categoricalstats", label:"Categorical Analysis"},
+        {path:"/app/dataset/workspace/correlationAnalyis", label:"Correlation Analyis"},
 
     ]
 
