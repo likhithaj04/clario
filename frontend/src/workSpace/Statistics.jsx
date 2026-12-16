@@ -18,6 +18,7 @@ export default function Statistics() {
         ([, details]) => details.numericStats
     );
 
+    
     return (
         <div className="bg-white rounded-xl p-6">
 
@@ -79,6 +80,8 @@ export default function Statistics() {
                                 boxPlot={stats.boxPlot}
                                 column={column}
                             />
+
+                            
 
                         </div>
 

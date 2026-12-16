@@ -1,7 +1,9 @@
-import isMissingValue from "../quality/isMissingValue";
+import isMissingValue from "../quality/isMissingValue.js";
 
-const calculateCategoricalStats=(value)=>{
-   const validValues=value.filter(value!=isMissingValue(value));
+
+const calculateCategoricalStats = (values) => {
+
+    const validValues = values.filter( value => !isMissingValue(value));
 
        if (validValues.length === 0) {
         return {

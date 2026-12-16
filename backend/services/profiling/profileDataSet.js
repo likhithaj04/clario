@@ -1,7 +1,7 @@
 import inferDataType  from "./inferDataType.js"
 import isMissingValue from "../quality/isMissingValue.js";
-import calculateStats from "./numericStatistics.js";
-import calculateCategoricalStats from "./categoricalStatistics.js";
+import calculateStats from "../statistics/numericStatistics.js";
+import calculateCategoricalStats from "../statistics/categoricalStatistics.js";
 
 const profileDataset = (rows) => {
     if (!rows || rows.length === 0) {
