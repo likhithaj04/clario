@@ -1,7 +1,8 @@
 
 import React from "react";
 import { useDataSet } from "../context/DatasetContext";
-import  HistogramChart from './statistics/HistogramChart'
+import HistogramChart from './statistics/HistogramChart'
+import BoxPlotChart from "./statistics/BoxPlotChart";
 
 export default function Statistics() {
 
@@ -70,17 +71,21 @@ export default function Statistics() {
                                 ))}
 
                             </div>
-                                        <HistogramChart
-    histogram={stats.histogram}
-    column={column}
-/>
+                            <HistogramChart
+                                histogram={stats.histogram}
+                                column={column} />
+
+                            <BoxPlotChart
+                                boxPlot={stats.boxPlot}
+                                column={column}
+                            />
 
                         </div>
 
-                        
+
                     );
 
-                    
+
                 })
 
             )}
