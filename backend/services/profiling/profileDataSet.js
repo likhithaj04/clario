@@ -1,6 +1,7 @@
 import inferDataType  from "./inferDataType.js"
 import isMissingValue from "../quality/isMissingValue.js";
 import calculateStats from "./numericStatistics.js";
+import calculateCategoricalStats from "./categoricalStatistics.js";
 
 const profileDataset = (rows) => {
     if (!rows || rows.length === 0) {
@@ -28,6 +29,8 @@ const profileDataset = (rows) => {
 
        const numericStats =datatype.inferredType === "number" ? calculateStats(values): null;
 
+       const categoricalStats= ["string", "boolean"].includes(datatype.inferredType)? calculateCategoricalStats(values): null;
+
         // 5. Store column profile
         profile[column] = {
             datatype,
@@ -35,7 +38,9 @@ const profileDataset = (rows) => {
             missingCount,
             uniqueCount,
             validCount: values.length - missingCount,
-            numericStats
+            numericStats,
+            categoricalStats
+
         };
     }
 
