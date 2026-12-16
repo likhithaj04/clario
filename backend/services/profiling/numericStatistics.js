@@ -3,15 +3,6 @@ import isMissingValue from "../quality/isMissingValue.js";
 import { createBoxPlot,createHistogram } from "./graphAndChart.js";
 
 
-const histogram = createHistogram(numbers);
-
-const boxPlot = createBoxPlot(
-    numbers,
-    Q1,
-    Q3,
-    ss.median(numbers),
-    ss.interquartileRange(numbers)
-);
 
 const calculateStats=(values)=>{
    
@@ -39,6 +30,18 @@ const calculateStats=(values)=>{
 
 const Q1 = ss.quantile(numbers, 0.25);
     const Q3 = ss.quantile(numbers, 0.75);
+
+
+    const histogram = createHistogram(numbers);
+
+const boxPlot = createBoxPlot(
+    numbers,
+    Q1,
+    Q3,
+    ss.median(numbers),
+    ss.interquartileRange(numbers)
+);
+
 
     return {
         count: numbers.length,

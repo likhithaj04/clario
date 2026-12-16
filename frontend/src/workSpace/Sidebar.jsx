@@ -4,7 +4,10 @@ import { NavLink, useNavigate } from "react-router-dom";
 export default function Sidebar() {
   
     const menu=[
-        {path:"/app/dataset/spreadsheet", label:"spreadsheet"}
+        {path:"/app/dataset/workspace", label:"spreadsheet"},
+        {path:"/app/dataset/workspace/stats", label:"Statistics"}
+
+
     ]
 
   return (

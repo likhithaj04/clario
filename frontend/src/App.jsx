@@ -7,6 +7,7 @@ import Home from './user/Home'
 import Layout from './workSpace/Layout'
 import Spreadsheet from './workSpace/Spreadsheet'
 import { DatasetProvider } from './context/DatasetContext'
+import Statistics from './workSpace/Statistics'
 // import DatasetOverview from './workSpace/DatasetOverview'
 
 function App() {
@@ -22,6 +23,7 @@ function App() {
 
 <Route path='/app/dataset/workspace' element={<Layout/>}>
 <Route index element={<Spreadsheet/>}/>
+<Route path='stats' element={<Statistics/>}/>
 </Route>
 
     </Routes>
