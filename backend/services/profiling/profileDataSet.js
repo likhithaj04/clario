@@ -1,8 +1,10 @@
-import inferDataType  from "./inferDataType.js"
+
+import inferDataType from "./inferDataType.js";
 import isMissingValue from "../quality/isMissingValue.js";
 import calculateStats from "../statistics/numericStatistics.js";
 import calculateCategoricalStats from "../statistics/categoricalStatistics.js";
-import calculateCategoricalStats from "../statistics/categoricalStatistics.js";
+
+const NEAR_CONSTANT_THRESHOLD = 95;
 
 const profileDataset = (rows) => {
     if (!rows || rows.length === 0) {
@@ -13,39 +15,87 @@ const profileDataset = (rows) => {
 
     const profile = {};
 
-       for (const column of columns) {
+    for (const column of columns) {
 
         // 1. Extract column values
         const values = rows.map(row => row[column]);
 
-        //  Infer datatype
+        // 2. Infer datatype
         const datatype = inferDataType(values);
 
+        // 3. Missing values
+        const missingCount = values.filter(isMissingValue).length;
 
-         const missingCount = values.filter(isMissingValue).length;
+        const totalCount = values.length;
+        const validValues = values.filter(value => !isMissingValue(value));
+        const validCount = validValues.length;
 
+        const missingPercentage = Number(
+            ((missingCount / totalCount) * 100).toFixed(2)
+        );
 
-        //  unique values
-       const uniqueCount = new Set(values.filter(value => !isMissingValue(value))).size;
+        // 4. Unique values
+        const uniqueCount = new Set(validValues).size;
 
-       const numericStats =datatype.inferredType === "number" ? calculateStats(values): null;
+        // 5. Cardinality ratio
+        const cardinalityRatio = validCount > 0
+            ? Number((uniqueCount / validCount).toFixed(3))
+            : 0;
 
-       const categoricalStats= ["string", "boolean"].includes(datatype.inferredType)? calculateCategoricalStats(values): null;
+        // 6. Constant and near-constant detection
+        const isConstant = validCount > 0 && uniqueCount === 1;
 
-        // 5. Store column profile
+        const frequencyMap = new Map();
+
+        validValues.forEach(value => {
+            frequencyMap.set(
+                value,
+                (frequencyMap.get(value) || 0) + 1
+            );
+        });
+
+        const highestFrequency = frequencyMap.size > 0
+            ? Math.max(...frequencyMap.values())
+            : 0;
+
+        const dominantValuePercentage = validCount > 0
+            ? Number(((highestFrequency / validCount) * 100).toFixed(2))
+            : 0;
+
+        const isNearConstant =
+            !isConstant &&
+            validCount > 1 &&
+            dominantValuePercentage >= NEAR_CONSTANT_THRESHOLD;
+
+        // 7. Calculate statistics
+        const numericStats =
+            datatype.inferredType === "number"
+                ? calculateStats(values)
+                : null;
+
+        const categoricalStats =
+            ["string", "boolean"].includes(datatype.inferredType)
+                ? calculateCategoricalStats(values)
+                : null;
+
+        // 8. Store column profile
         profile[column] = {
             datatype,
-            totalCount: values.length,
+            totalCount,
             missingCount,
+            missingPercentage,
+            validCount,
             uniqueCount,
-            validCount: values.length - missingCount,
+            cardinalityRatio,
+            isConstant,
+            isNearConstant,
+            dominantValuePercentage,
             numericStats,
             categoricalStats
-
         };
     }
 
     return profile;
 };
 
-export default profileDataset
+export default profileDataset;
