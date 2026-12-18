@@ -10,6 +10,7 @@ import { DatasetProvider } from './context/DatasetContext'
 import Statistics from './workSpace/Statistics'
 import CategoricalAnalysis from './workSpace/CategoricalAnalysis'
 import CorrelationAnalysis from './workSpace/CorrelationAnalysis'
+import LandingPage from './Home/LandingPage'
 // import DatasetOverview from './workSpace/DatasetOverview'
 
 function App() {
@@ -18,6 +19,7 @@ function App() {
     <>
     <DatasetProvider>
     <Routes>
+      <Route path='/' element={<LandingPage/>}/>
       <Route path='/upload' element={<UploadData/>}/>
       <Route path='/home' element={<Home/>}/>
       {/* <Route path='/signup' element={<Signup/>}/>
