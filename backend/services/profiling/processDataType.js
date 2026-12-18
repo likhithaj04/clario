@@ -1,6 +1,7 @@
 import profileDataset from "./profileDataSet.js";
 import detectIssues from "../quality/detectIssues.js";
 import calculateCorrelation from "../statistics/calculateCorrelation.js";
+import identifyTextColumns from "./identifyTextColumns.js";
 
 const processDataset = async (result) => {
 
@@ -41,6 +42,8 @@ const processDataset = async (result) => {
         // 1. Generate profile
         const profile = profileDataset(rows);
 
+        const textColumns = identifyTextColumns(rows, profile);
+
         // 2. Get numerical columns
         const numericColumns = Object.entries(profile)
             .filter(([column, details]) => details.numericStats)
@@ -60,7 +63,9 @@ const processDataset = async (result) => {
             profile,
             correlation,
             issues: issueResult.issues,
-            totalIssues: issueResult.totalIssues
+            totalIssues: issueResult.totalIssues,
+            textColumns,
+
         };
     }
 
