@@ -2,6 +2,7 @@ import profileDataset from "./profileDataSet.js";
 import detectIssues from "../quality/detectIssues.js";
 import calculateCorrelation from "../statistics/calculateCorrelation.js";
 import identifyTextColumns from "./identifyTextColumns.js";
+import observeTextColumn from "../LLM/semanticAnalysis.js";
 
 const processDataset = async (result) => {
 
@@ -12,7 +13,21 @@ const processDataset = async (result) => {
         analysis = result.sheets.map(sheet => {
 
             const profile = profileDataset(sheet.rows);
+            const textColumns = identifyTextColumns(sheet.rows, profile);
+if (textColumns.length > 0) {
 
+    const rowsWithIds = rows.map((row, index) => ({
+        ...row,
+        _rowId: `ROW_${index + 1}`
+    }));
+
+    // const textObservation = await observeTextColumn(
+    //     textColumns,
+    //     rowsWithIds
+    // );
+}
+
+            
             // Get numerical columns
             const numericColumns = Object.entries(profile)
                 .filter(([column, details]) => details.numericStats)
@@ -29,6 +44,7 @@ const processDataset = async (result) => {
             return {
                 sheetName: sheet.sheetName,
                 profile,
+                textColumns,
                 correlation,
                 issues: issueResult.issues,
                 totalIssues: issueResult.totalIssues
@@ -61,6 +77,7 @@ const processDataset = async (result) => {
         // 5. Return analysis
         analysis = {
             profile,
+            textColumns,
             correlation,
             issues: issueResult.issues,
             totalIssues: issueResult.totalIssues,
