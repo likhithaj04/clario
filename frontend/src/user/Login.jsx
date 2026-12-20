@@ -1,9 +1,14 @@
 import React, { useState } from 'react'
 import api from '../../utils/api'
 import loginbg from '../assets/loginbg.png'
+import { useNavigate } from 'react-router-dom';
+
 
 
 export default function Login({onToggle}) {
+
+     const navigate=useNavigate();
+  
   const [userdata, setUserdata] = useState({
     identifier:'',
     password: ''
@@ -23,8 +28,10 @@ export default function Login({onToggle}) {
 
       const res = await api.post("/user/login", userdata)
       console.log(res);
+        navigate("/upload");
 
       alert(`${identifier}, ${res.data.message}`)
+
     }
     catch (err) {
       console.log(err);

@@ -22,8 +22,8 @@ function App() {
       <Route path='/' element={<LandingPage/>}/>
       <Route path='/upload' element={<UploadData/>}/>
       <Route path='/home' element={<Home/>}/>
-      {/* <Route path='/signup' element={<Signup/>}/>
-       <Route path='/login' element={<Login/>}/> */}
+      <Route path='/signup' element={<Signup/>}/>
+       <Route path='/login' element={<Login/>}/>
 
 <Route path='/app/dataset/workspace' element={<Layout/>}>
 <Route index element={<Spreadsheet/>}/>
