@@ -1,8 +1,11 @@
 import React, { useState } from 'react'
 import api from '../../utils/api'
 import signin from '../assets/signinbg.png'
+import { useNavigate } from 'react-router-dom';
 
 export default function Signup({ onToggle }) {
+       const navigate=useNavigate();
+  
   const [userdata, setUserdata] = useState({
     username: "",
     email: '',
@@ -23,6 +26,7 @@ export default function Signup({ onToggle }) {
 
       const res = await api.post("/user/signup", userdata)
       console.log(res);
+        navigate("/upload");
 
       alert(`${username}, ${res.data.message}`)
     }
