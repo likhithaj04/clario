@@ -7,7 +7,9 @@ import path from 'path'
 import prisma from '../config/dbConfig.js'
 import verifyToken from '../Middleware/verifytoken.js'
 import processDataSet from '../services/profiling/processDataType.js'
+import processDocument from '../services/unstructured/processDocument.js'
 // import report from '../services/ReportService.js'
+
 
 const router = Router()
 
@@ -60,6 +62,7 @@ router.post("/dataset", verifyToken, upload.single("dataset"), async (req, res) 
             fileType = result.metadata.format;
 
         } else if (category === "unstructured") {
+console.log("unstructred");
 
             // Document extraction and parsing
             processingResult = await processDocument(
@@ -114,3 +117,6 @@ router.post("/dataset", verifyToken, upload.single("dataset"), async (req, res) 
         });
     }
 });
+
+
+export default router;

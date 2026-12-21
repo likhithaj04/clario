@@ -93,7 +93,7 @@ const result = res.data.data;
   <input
   type="file"
   name="dataset"
-  accept=".csv,.xlsx,.json"
+  accept=".csv,.xlsx,.json,.pdf,.docx"
   onChange={handleFile}
   className="w-64 text-center text-sm file:mr-3 file:rounded-full file:border-0 file:bg-white/20 file:px-4 file:py-1 file:text-white"
 />
