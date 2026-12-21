@@ -1,3 +1,4 @@
+
 import profileDataset from "./profileDataSet.js";
 import detectIssues from "../quality/detectIssues.js";
 import calculateCorrelation from "../statistics/calculateCorrelation.js";
@@ -10,46 +11,58 @@ const processDataset = async (result) => {
 
     if (result.metadata.format === "xlsx") {
 
-        analysis = result.sheets.map(sheet => {
+        analysis = await Promise.all(
+            result.sheets.map(async (sheet) => {
 
-            const profile = profileDataset(sheet.rows);
-            const textColumns = identifyTextColumns(sheet.rows, profile);
-if (textColumns.length > 0) {
+                const rows = sheet.rows;
 
-    const rowsWithIds = rows.map((row, index) => ({
-        ...row,
-        _rowId: `ROW_${index + 1}`
-    }));
+                // 1. Generate profile
+                const profile = profileDataset(rows);
 
-    // const textObservation = await observeTextColumn(
-    //     textColumns,
-    //     rowsWithIds
-    // );
-}
+                // 2. Identify sentence-based columns
+                const textColumns = identifyTextColumns(rows, profile);
 
-            
-            // Get numerical columns
-            const numericColumns = Object.entries(profile)
-                .filter(([column, details]) => details.numericStats)
-                .map(([column]) => column);
+                // 3. Semantic analysis
+                let textObservation = null;
 
-            // Calculate correlation for this sheet
-            const correlation = calculateCorrelation(
-                sheet.rows,
-                numericColumns
-            );
+                if (textColumns.length > 0) {
 
-            const issueResult = detectIssues(sheet.rows, profile);
+                    const rowsWithIds = rows.map((row, index) => ({
+                        ...row,
+                        _rowId: `ROW_${index + 1}`
+                    }));
 
-            return {
-                sheetName: sheet.sheetName,
-                profile,
-                textColumns,
-                correlation,
-                issues: issueResult.issues,
-                totalIssues: issueResult.totalIssues
-            };
-        });
+                    textObservation = await observeTextColumn(
+                        textColumns,
+                        rowsWithIds
+                    );
+                }
+
+                // 4. Get numerical columns
+                const numericColumns = Object.entries(profile)
+                    .filter(([column, details]) => details.numericStats)
+                    .map(([column]) => column);
+
+                // 5. Calculate correlation
+                const correlation = calculateCorrelation(
+                    rows,
+                    numericColumns
+                );
+
+                // 6. Detect issues
+                const issueResult = detectIssues(rows, profile);
+
+                return {
+                    sheetName: sheet.sheetName,
+                    profile,
+                    textColumns,
+                    textObservation,
+                    correlation,
+                    issues: issueResult.issues,
+                    totalIssues: issueResult.totalIssues
+                };
+            })
+        );
 
     } else {
 
@@ -58,31 +71,46 @@ if (textColumns.length > 0) {
         // 1. Generate profile
         const profile = profileDataset(rows);
 
+        // 2. Identify sentence-based columns
         const textColumns = identifyTextColumns(rows, profile);
 
-        // 2. Get numerical columns
+        // 3. Semantic analysis
+        let textObservation = null;
+
+        if (textColumns.length > 0) {
+
+            const rowsWithIds = rows.map((row, index) => ({
+                ...row,
+                _rowId: `ROW_${index + 1}`
+            }));
+
+            textObservation = await observeTextColumn(
+                textColumns,
+                rowsWithIds
+            );
+        }
+
+        // 4. Get numerical columns
         const numericColumns = Object.entries(profile)
             .filter(([column, details]) => details.numericStats)
             .map(([column]) => column);
 
-        // 3. Calculate correlation
+        // 5. Calculate correlation
         const correlation = calculateCorrelation(
             rows,
             numericColumns
         );
 
-        // 4. Detect issues
+        // 6. Detect issues
         const issueResult = detectIssues(rows, profile);
 
-        // 5. Return analysis
         analysis = {
             profile,
             textColumns,
+            textObservation,
             correlation,
             issues: issueResult.issues,
-            totalIssues: issueResult.totalIssues,
-            textColumns,
-
+            totalIssues: issueResult.totalIssues
         };
     }
 
