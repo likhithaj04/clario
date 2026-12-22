@@ -8,6 +8,9 @@ import segmentContent from "./segmentContent.js";
 
 import discoverDocumentStructure from "./discoverDocumentStructure.js";
 import transformExtractedData from "./tranformExtractedData.js";
+import analyzeRows from "../profiling/analyseRows.js";
+
+
 const processDocument = async (filePath, format) => {
     let extractedData;
 
@@ -41,10 +44,14 @@ const processDocument = async (filePath, format) => {
 
     // Convert LLM output into the existing dataset format
     const extractedStructure = transformExtractedData(llmResult);
+const analysis = await analyzeRows(extractedStructure.rows);
+
+console.log(analysis);
+
 
     return {
         ...extractedStructure,
-        metadata: segmentedData.metadata
+    analysis
     };
 };
 

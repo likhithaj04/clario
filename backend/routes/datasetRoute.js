@@ -59,6 +59,8 @@ router.post("/dataset", verifyToken, upload.single("dataset"), async (req, res) 
                 };
 
             fileType = result.metadata.format;
+                   console.log(parsedData);
+
 
         } else if (category === "unstructured") {
             console.log("unstructred");
@@ -71,6 +73,9 @@ router.post("/dataset", verifyToken, upload.single("dataset"), async (req, res) 
             parsedData = processingResult;
             fileType = format;
         }
+
+        console.log(parsedData);
+        
 
         // 3. Store common file metadata
         const metaData = await prisma.dataSet.create({

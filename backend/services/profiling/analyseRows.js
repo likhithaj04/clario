@@ -1,5 +1,5 @@
 
-import profileDataset from "./profileDataSet.js";
+import profileDataset from "./profileDataSet.js"
 import detectIssues from "../quality/detectIssues.js";
 import calculateCorrelation from "../statistics/calculateCorrelation.js";
 import identifyTextColumns from "./identifyTextColumns.js";
