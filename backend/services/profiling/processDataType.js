@@ -123,25 +123,24 @@
 
 
 
-import analyzeRows from './analyseRows.js'
+import analyzeRows from "./analyseRows.js";
 
 const processDataset = async (result) => {
-
     let analysis;
 
     if (result.metadata.format === "xlsx") {
-
         analysis = await Promise.all(
-            result.sheets.map(async (sheet) => ({
-                sheetName: sheet.sheetName,
-                ...await analyzeRows(sheet.rows)
-            }))
+            result.sheets.map(async (sheet) => {
+                const sheetAnalysis = await analyzeRows(sheet.rows);
+
+                return {
+                    sheetName: sheet.sheetName,
+                    ...sheetAnalysis
+                };
+            })
         );
-
     } else {
-
         analysis = await analyzeRows(result.rows);
-
     }
 
     return { analysis };

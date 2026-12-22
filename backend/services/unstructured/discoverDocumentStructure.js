@@ -90,35 +90,44 @@ const discoverDocumentStructure = async (segments) => {
             throw new Error("No document segments available");
         }
 
-        const completion = await groq.chat.completions.create({
-            model: "openai/gpt-oss-20b",
-            messages: [
-                {
-                    role: "system",
-                    content: systemPrompt
-                },
-                {
-                    role: "user",
-                    content: JSON.stringify({
-                        segments: segments
-                    })
-                }
-            ],
-            temperature: 0.2,
-            max_completion_tokens: 2000
-        });
-
-        const response = completion.choices[0].message.content;
-
-        if (!response) {
-            throw new Error("The LLM returned an empty response");
+  
+const completion = await groq.chat.completions.create({
+    model: "openai/gpt-oss-20b",
+    messages: [
+        {
+            role: "system",
+            content: systemPrompt
+        },
+        {
+            role: "user",
+            content: JSON.stringify({
+                segments: segments
+            })
         }
+    ],
+    temperature: 0.2,
+    max_completion_tokens: 4096
+});
 
-        const structure = JSON.parse(response);
+const choice = completion.choices?.[0];
+const message = choice?.message;
 
-        console.log(structure);
-        
-        return structure;
+// console.log("Groq finish reason:", choice?.finish_reason);
+// console.log("Groq usage:", completion.usage);
+// console.log("Groq message:", message);
+// console.log("Groq response content:", message?.content);
+
+const response = message?.content?.trim();
+
+if (!response) {
+    throw new Error(
+        `The LLM returned empty content. Finish reason: ${choice?.finish_reason}`
+    );
+}
+
+const structure = JSON.parse(response);
+
+return structure;
 
     } catch (error) {
         throw new Error(

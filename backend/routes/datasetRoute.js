@@ -1,125 +1,127 @@
-import { Router } from 'express'
-import upload from '../Middleware/uploadMiddleware.js'
-// import uploadDataset from '../services/uploadDatasetService.js'
-import validateUploadedFile from '../services/fileValidationSercice.js'
-import identifyFileCategory from '../services/identifyFileCategory.js'
-import path from 'path'
-import prisma from '../config/dbConfig.js'
-import verifyToken from '../Middleware/verifytoken.js'
-import processDataSet from '../services/profiling/processDataType.js'
-import processDocument from '../services/unstructured/processDocument.js'
-// import report from '../services/ReportService.js'
 
+import { Router } from "express";
+import upload from "../Middleware/uploadMiddleware.js";
+import validateUploadedFile from "../services/fileValidationSercice.js";
+import identifyFileCategory from "../services/identifyFileCategory.js";
+import path from "path";
+import prisma from "../config/dbConfig.js";
+import verifyToken from "../Middleware/verifytoken.js";
+import processDataSet from "../services/profiling/processDataType.js";
+import processDocument from "../services/unstructured/processDocument.js";
 
-const router = Router()
+const router = Router();
 
+router.post(
+    "/dataset",
+    verifyToken,
+    upload.single("dataset"),
+    async (req, res) => {
+        try {
+            const file = req.file;
+            const userId = req.user.id;
 
-
-
-router.post("/dataset", verifyToken, upload.single("dataset"), async (req, res) => {
-    try {
-        const file = req.file;
-        const userId = req.user.id;
-
-        if (!file) {
-            return res.status(400).json({
-                message: "Please upload a file."
-            });
-        }
-
-        // 1. Identify file category and format
-        const { category, format } = identifyFileCategory(file);
-
-        let processingResult;
-        let parsedData;
-        let fileType;
-
-        // 2. Route to the respective pipeline
-        if (category === "structured") {
-
-            // Existing structured validation
-            const result = await validateUploadedFile(
-                file.path,
-                path.extname(file.originalname).toLowerCase()
-            );
-
-            if (!result.valid) {
+            if (!file) {
                 return res.status(400).json({
-                    message: result.message
+                    message: "Please upload a file."
                 });
             }
 
-            processingResult = await processDataSet(result);
+            // 1. Identify file category and format
+            const { category, format } = identifyFileCategory(file);
 
-            parsedData = result.metadata.format === "xlsx"
-                ? result.sheets
-                : {
-                    columns: result.columns,
-                    rows: result.rows
-                };
+            let processingResult;
+            let parsedData;
+            let fileType;
 
-            fileType = result.metadata.format;
-                   console.log(parsedData);
+            // 2. Route to the respective processing pipeline
+            if (category === "structured") {
 
+                // Validate structured files
+                const result = await validateUploadedFile(
+                    file.path,
+                    path.extname(file.originalname).toLowerCase()
+                );
 
-        } else if (category === "unstructured") {
-            console.log("unstructred");
+                if (!result.valid) {
+                    return res.status(400).json({
+                        message: result.message
+                    });
+                }
 
-            processingResult = await processDocument(
-                file.path,
-                format
-            );
+                // Process structured dataset
+                processingResult = await processDataSet(result);
 
-            parsedData = processingResult;
-            fileType = format;
+                // Prepare parsed data
+                parsedData = result.metadata.format === "xlsx"
+                    ? result.sheets
+                    : {
+                        columns: result.columns,
+                        rows: result.rows
+                    };
+
+                fileType = result.metadata.format;
+
+            } else if (category === "unstructured") {
+
+                // Process PDF, DOCX or TXT
+                processingResult = await processDocument(
+                    file.path,
+                    format
+                );
+
+                parsedData = processingResult;
+                fileType = format;
+
+            } else {
+                return res.status(400).json({
+                    message: "Unsupported file category."
+                });
+            }
+
+            // 3. Store common file metadata
+            const metaData = await prisma.dataSet.create({
+                data: {
+                    originalName: file.originalname,
+                    fileName: file.filename,
+                    path: file.path,
+                    fileType: path.extname(file.originalname).toLowerCase(),
+                    fileSize: BigInt(file.size),
+                    userId
+                }
+            });
+
+            // 4. Return response
+            return res.status(201).json({
+                success: true,
+                message: "File uploaded and processed successfully",
+
+                data: {
+                    category,
+
+                    dataset: {
+                        id: metaData.id,
+                        fileName: metaData.originalName,
+                        fileType,
+                        fileSize: file.size,
+                        uploadedAt: metaData.uploadedAt
+                    },
+
+                    parsedData,
+
+                    // Return analysis for BOTH pipelines
+                    analysis: processingResult.analysis
+                }
+            });
+
+        } catch (err) {
+            console.error("Dataset processing error:", err);
+
+            return res.status(500).json({
+                message: "File processing failed",
+                error: err.message
+            });
         }
-
-        console.log(parsedData);
-        
-
-        // 3. Store common file metadata
-        const metaData = await prisma.dataSet.create({
-            data: {
-                originalName: file.originalname,
-                fileName: file.filename,
-                path: file.path,
-                fileType: path.extname(file.originalname).toLowerCase(),
-                fileSize: BigInt(file.size),
-                userId
-            }
-        });
-
-        // 4. Return response
-        return res.status(201).json({
-            success: true,
-            message: "File uploaded and processed successfully",
-
-            data: {
-                category,
-                dataset: {
-                    id: metaData.id,
-                    fileName: metaData.originalName,
-                    fileType,
-                    fileSize: file.size,
-                    uploadedAt: metaData.uploadedAt
-                },
-
-                parsedData,
-
-                analysis: category === "structured"
-                    ? processingResult.analysis
-                    : null
-            }
-        });
-
-    } catch (err) {
-        console.error(err);
-
-        return res.status(500).json({
-            message: "File processing failed"
-        });
     }
-});
-
+);
 
 export default router;
