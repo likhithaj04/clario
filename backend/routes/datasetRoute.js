@@ -49,7 +49,6 @@ router.post("/dataset", verifyToken, upload.single("dataset"), async (req, res) 
                 });
             }
 
-            // Existing structured processing
             processingResult = await processDataSet(result);
 
             parsedData = result.metadata.format === "xlsx"
@@ -62,9 +61,8 @@ router.post("/dataset", verifyToken, upload.single("dataset"), async (req, res) 
             fileType = result.metadata.format;
 
         } else if (category === "unstructured") {
-console.log("unstructred");
+            console.log("unstructred");
 
-            // Document extraction and parsing
             processingResult = await processDocument(
                 file.path,
                 format

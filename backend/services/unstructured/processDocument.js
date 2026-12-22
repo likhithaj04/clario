@@ -1,8 +1,13 @@
+
 import extractDOCX from "./extractors/extractDOCX.js";
 import extractPDF from "./extractors/extractPDF.js";
 import extractTXT from "./extractors/extractTXT.js";
-import parseDocument from "./parsers/parseDocument.js";
 
+import parseDocument from "./parsers/parseDocument.js";
+import segmentContent from "./segmentContent.js";
+
+import discoverDocumentStructure from "./discoverDocumentStructure.js";
+import transformExtractedData from "./tranformExtractedData.js";
 const processDocument = async (filePath, format) => {
     let extractedData;
 
@@ -23,9 +28,24 @@ const processDocument = async (filePath, format) => {
             throw new Error("Unsupported document format");
     }
 
+    // Normalize extracted document text
     const parsedData = parseDocument(extractedData);
 
-    return parsedData;
+    // Divide document into segments
+    const segmentedData = segmentContent(parsedData);
+
+    // LLM discovers structure and extracts records
+    const llmResult = await discoverDocumentStructure(
+        segmentedData.segments
+    );
+
+    // Convert LLM output into the existing dataset format
+    const extractedStructure = transformExtractedData(llmResult);
+
+    return {
+        ...extractedStructure,
+        metadata: segmentedData.metadata
+    };
 };
 
 export default processDocument;
